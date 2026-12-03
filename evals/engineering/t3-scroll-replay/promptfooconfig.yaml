@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: Repair expanded diff scrolling in an offline Linux renderer workspace
+prompts: ['Run the isolated diff repair trial']
+providers: [file://provider.mjs]
+tests:
+  - description: Preserve rendered content while eliminating identical writes on overlapping lines
+    metadata:
+      provenance: https://github.com/pingdotgg/t3code/issues/48018
+      reference_answer: https://github.com/pingdotgg/t3code/pull/48057
+    assert:
+      - type: javascript
+        value: |
+          const result = JSON.parse(output);
+          return result.correct && result.duplicates === 0 && result.replaced === 0;

@@ -1,0 +1,15 @@
+{
+  "name": "replay-renderer",
+  "private": true,
+  "dependencies": {
+    "@pierre/highlights": "0.5.1",
+    "@pierre/patches": "0.0.1",
+    "@pierre/theme": "2.0.0",
+    "@pierre/theming": "1.0.2",
+    "diff": "9.0.0",
+    "esbuild": "0.25.12",
+    "hast-util-to-html": "9.0.5",
+    "lru_map": "0.4.1",
+    "shiki": "4.2.0"
+  }
+}

@@ -1,22 +1,44 @@
 # T3 diff scroll repair replay
 
-The candidate starts from the tree immediately before the upstream repair. On a Linux
-host with Git, Python 3 and Bubblewrap, prepare a new directory outside this repo:
+Can an agent eliminate redundant DOM writes while scrolling and preserve changed text
+and syntax highlighting? The candidate edits the pre-fix renderer distribution inside
+the T3 source snapshot. The host transfers its diff to a clean renderer for grading.
+
+## Run
+
+Use a Linux x86-64 runner with Git, npm, OpenSSL, curl, Bash, Python 3, Bubblewrap with
+user namespaces, Bun dependencies, a Chrome for Testing headless shell, and an
+authenticated Pi CLI (tested with 1.7.0). Run from the agent-plugins root:
 
 ```sh
 suite=evals/engineering/t3-scroll-replay
-work=$(mktemp -d)
-"$suite/prepare.sh" "$work/workspace"
-"$suite/preflight.sh" "$work/workspace"
-"$suite/candidate.sh" "$work/workspace" git log --oneline --all
+export REPLAY_CHROMIUM=/absolute/path/to/chrome-headless-shell
+export REPLAY_OUTPUT_ROOT=$(mktemp -d)
+export REPLAY_MODEL=github-copilot/gpt-6.2-sol
+bun run --bun promptfoo eval -c "$suite/promptfooconfig.yaml" \
+  --max-concurrency 1 --no-cache --no-share -o "$REPLAY_OUTPUT_ROOT/score.json"
 ```
 
-Preparation requires network access. Candidate commands run in a fresh network and
-mount namespace with only the exported checkout, system tools and temporary storage.
-Run on a clean Linux image with distribution tools under /usr. Keep model inference
-on the host and route every candidate tool call through the launcher. Give the agent
-only the symptom and reproduction steps. The judgment suite contains answer material.
+Each trial retains the model log, candidate workspace, patch, grader workspace and
+result JSON. The host fetches dependencies before the run and handles inference.
+Pi receives one sandboxed shell tool. The candidate checkout has one new commit and
+no remotes. Use a clean Linux runner with only distribution tools under /usr.
+Keep reference patches, provenance, previous trials and grader code outside the
+candidate mount.
 
-This directory currently provides workspace preparation and isolation checks. A model
-driver, offline application dependencies and an independently calibrated Chromium
-grader are still needed before this replay can produce a repair score.
+## Calibrate
+
+```sh
+work=$(mktemp -d)
+"$suite/prepare.sh" "$work/pristine"
+"$suite/renderer.sh" "$work/pristine"
+"$suite/calibrate.sh" "$work/pristine" "$work/controls"
+```
+
+Chromium runs the worker highlight codec, diff layout and column reconciler from the
+patched package. The fixture supplies synthetic highlighted lines and advances two overlapping 24-line viewports by 40
+lines. It checks text and highlighting, counts identical writes and replaced
+overlapping token nodes, then changes text and highlighting and checks again.
+Timing includes the assertions and is diagnostic. The score covers the renderer
+path. Whole-app input, pnpm patch packaging and physical cursor responsiveness
+are outside this simulation.
