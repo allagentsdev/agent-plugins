@@ -61,3 +61,14 @@ check. The [maintainer's rationale](https://github.com/elie222/rakazo/pull/5036#
 informed the feedback case. The rubric evaluates the evidence and allows equivalent
 mechanisms, including a batch limit where a contract or measurement justifies one.
 Cases three through six are original synthetic fixtures. The seventh case records the T3 Code issue and merged reference fix in its YAML metadata.
+
+To calibrate the expanded-diff rubric, run the real judge against four fixed reviews:
+
+```sh
+bun run --bun promptfoo eval -c evals/engineering/judgment/tests/diff-scroll-calibration.mjs \
+  --max-concurrency 1 --no-cache --no-share
+```
+
+Expect one pass and three intentional failures (exit code 100). Inspect each verdict:
+the sound review should pass, and the judge should catch stale highlighting, a claim
+about physical pointer lag, and a review that stops at the DOM guard.

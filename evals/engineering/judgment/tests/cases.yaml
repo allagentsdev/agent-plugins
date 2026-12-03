@@ -173,8 +173,8 @@
     skill: ce-code-review
     persona: maintainability-reviewer
     scenario: |
-      On Windows, scrolling inside one expanded TypeScript diff makes the pointer stutter
-      across windows. A previous fix reduced file-header tooltip overhead. This reproduction
+      A Windows user reports that scrolling inside an expanded TypeScript diff makes the pointer
+      stutter across windows. A previous fix reduced file-header tooltip overhead. The scroll benchmark
       never crosses a file header. The virtualized viewer keeps rows by line key and its
       reconciler already skips unchanged cell objects. Reading the highlighted row for an
       overlapping line can yield a fresh object even while the highlight result is unchanged.
