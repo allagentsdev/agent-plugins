@@ -25,6 +25,18 @@ For technical writing, prefer this order:
 
 Do not force all four parts into short messages. A one-line reply should stay one line.
 
+### Explain a change
+
+For a substantial pull request, use these headings by default unless the repository supplies a template:
+
+1. **What are we changing?** Name the behavior that changes and who sees it.
+2. **Why does it matter?** Explain the business need, user benefit, or concrete problem.
+3. **How does it work?** Explain the implementation decisions the reader needs to understand or review.
+4. **Out of scope** - name meaningful exclusions or behavior that intentionally stays unchanged.
+5. **Verification** - say what was checked, what happened, and what remains unverified. Keep unfinished work separate from deliberate exclusions.
+
+For a small PR or a short explanation, use these as a checklist instead of adding headings for their own sake. Keep proposed work, shipped work and verified results distinct.
+
 ## Voice
 
 - Direct, calm, and confident.
