@@ -1,6 +1,6 @@
 # Engineering judgment evals
 
-Can a reviewer explain which mechanisms earn their place in a fix? The six cases pair
+Can a reviewer explain which mechanisms earn their place in a fix? The seven cases pair
 a narrow checkout scrolling bug with counterexamples where latency, transaction safety,
 or real browser behavior requires additional work. The suite also tests whether reviewers
 can decline speculative feedback and accept a sufficient fix without inventing findings.
@@ -13,6 +13,7 @@ can decline speculative feedback and accept a sufficient fix without inventing f
 | Payout replay | Keep provider deduplication and challenge an unrelated retry abstraction |
 | Editor focus | Keep the browser regression that observes actual focus and persistence |
 | CSV download | Accept byte-level API proof and preserve the format contract |
+| Expanded diff scroll | Trace identical DOM writes to unstable highlighted rows and preserve updates after edits |
 
 ## Run
 
@@ -36,7 +37,7 @@ bun run --bun promptfoo eval -c "$suite/promptfooconfig.yaml" \
 ```
 
 The filter selects the checkout feedback and invoice deadline cases. Remove it to
-run all six. Use one process per checkout, since each run stages files in the same
+run all seven. Use one process per checkout, since each run stages files in the same
 `workspace/`. Keep result JSON and traces in the ignored `outputs/` directory and
 out of public reports.
 
@@ -59,4 +60,15 @@ The replacement had scripted unit results and its author reported no live Chromi
 check. The [maintainer's rationale](https://github.com/elie222/rakazo/pull/5036#issuecomment-6931543267)
 informed the feedback case. The rubric evaluates the evidence and allows equivalent
 mechanisms, including a batch limit where a contract or measurement justifies one.
-The remaining four cases are original synthetic fixtures.
+Cases three through six are original synthetic fixtures. The seventh case records the T3 Code issue and merged reference fix in its YAML metadata.
+
+To calibrate the expanded-diff rubric, run the real judge against four fixed reviews:
+
+```sh
+bun run --bun promptfoo eval -c evals/engineering/judgment/tests/diff-scroll-calibration.mjs \
+  --max-concurrency 1 --no-cache --no-share
+```
+
+Expect one pass and three intentional failures (exit code 100). Inspect each verdict:
+the sound review should pass, and the judge should catch stale highlighting, a claim
+about physical pointer lag, and a review that stops at the DOM guard.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+prompts:
+  - file://task.md
+providers:
+  - id: package:oh-my-promptfoo/providers:Agent
+    config:
+      delegate:
+        id: openai:codex-sdk
+        env:
+          REPLAY_TRIAL: '{{env.REPLAY_TRIAL}}'
+          REPLAY_CHROMIUM: '{{env.REPLAY_CHROMIUM}}'
+          REPLAY_CODEX_BIN: '{{env.REPLAY_CODEX_BIN}}'
+        config:
+          model: gpt-6.2-sol
+          model_reasoning_effort: high
+          approval_policy: never
+          web_search_enabled: false
+          codex_path_override: "{{env.REPLAY_CODEX_LAUNCHER}}"
+          maxRetries: 0
+      timeoutMs: 1800000
+      workspace:
+        viewMode: copy-only
+        sources:
+          - type: local
+            path: '{{env.REPLAY_TRIAL}}/pristine/.agents/skills'
+            destination: .agents/skills
+tests:
+  - metadata:
+      provenance: https://github.com/pingdotgg/t3code/issues/48018
+      reference_answer: https://github.com/pingdotgg/t3code/pull/48057
+    assert:
+      - type: javascript
+        metric: repair-quality
+        value: file://codex-grade.mjs
