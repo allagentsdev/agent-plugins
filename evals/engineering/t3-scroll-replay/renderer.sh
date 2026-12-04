@@ -12,8 +12,9 @@ tar xzf "$pkg"
 rm "$pkg"
 (cd "$workspace" && git apply --directory=replay-renderer/package "$workspace/patches/@pierre__diffs@1.7.0-beta.4.patch")
 cp "$suite/dependencies/"{package.json,package-lock.json} .
+cp "$suite/"{repro.js,profile.sh} .
 npm ci --workspaces=false --no-audit --no-fund --ignore-scripts
-git add -f package package.json package-lock.json
+git add -f repro.js profile.sh package package.json package-lock.json
 git -c user.name=Replay -c user.email=replay@example.invalid commit -q --amend --no-edit
 git reflog expire --expire=now --all
 git gc --prune=now --quiet

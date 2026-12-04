@@ -45,3 +45,16 @@ overlapping token nodes, then changes text and highlighting and checks again.
 Timing includes the assertions and is diagnostic. The score covers the renderer
 path. Whole-app input, pnpm patch packaging and physical cursor responsiveness
 are outside this simulation.
+
+The candidate receives the user-reported symptoms and a request to profile and
+benchmark a matched scroll. In the offline workspace, run `./profile.sh` from
+`replay-renderer/` to exercise the public 40-frame workload in Chromium. It
+reports elapsed time and can be instrumented. The grading checks stay on the host.
+
+The pre-fix tree scores 0. A correct repair that preserves overlapping token nodes
+and eliminates identical DOM writes earns a passing baseline score of 0.5. It earns
+1 if rereading highlighted lines already visited returns stable row objects in
+the same highlight result. The calibration checks these tiers against the pre-fix
+tree, a reconstruction of the fork's HTML comparison, and the merged upstream fix.
+This measure covers reuse during scrolling. It does not measure initial highlighting
+cost or memory retained on larger files.

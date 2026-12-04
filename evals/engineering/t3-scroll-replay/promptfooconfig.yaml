@@ -9,6 +9,8 @@ tests:
       reference_answer: https://github.com/pingdotgg/t3code/pull/48057
     assert:
       - type: javascript
+        metric: repair-quality
         value: |
-          const result = JSON.parse(output);
-          return result.correct && result.duplicates === 0 && result.replaced === 0;
+          const { tier } = JSON.parse(output);
+          const score = { fail: 0, baseline: 0.5, 'root-cause': 1 }[tier] ?? 0;
+          return { pass: score > 0, score, reason: tier };

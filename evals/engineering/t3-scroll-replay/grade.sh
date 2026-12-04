@@ -22,6 +22,8 @@ match = re.search(r'REPLAY_RESULT (\{[^<]+\})', Path(sys.argv[1]).read_text())
 if not match:
     sys.exit("Renderer did not complete content and highlight checks")
 result = json.loads(match[1])
+baseline = result['correct'] and result['duplicates'] == result['replaced'] == 0
+result['tier'] = ('root-cause' if result['freshRowsOnReread'] == 0 else 'baseline') if baseline else 'fail'
 print(json.dumps(result))
-sys.exit(0 if result['correct'] and result['duplicates'] == result['replaced'] == 0 else 10)
+sys.exit(0 if baseline else 10)
 PY

@@ -7,9 +7,20 @@ const text = (value) => ({ type: 'text', value });
 const element = (tagName, properties, children) => ({ type: 'element', tagName, properties, children });
 const lines = Array.from({ length: 80 }, (_, i) => 'const x' + i + ' = 1;');
 let color = 'first';
+let freshRowsOnReread = 0;
 function highlights(side) {
   const rows = lines.map(line => element('div', {}, [element('span', { className: [color] }, [text(side + line)])]));
-  return decodeHastLines(encodeHastLines(rows));
+  const decoded = decodeHastLines(encodeHastLines(rows));
+  const seen = new Map();
+  return new Proxy(decoded, { get(target, key) {
+    const value = Reflect.get(target, key);
+    if (typeof key === 'string' && /^\d+$/.test(key)) {
+      if (seen.has(key) && seen.get(key) !== value) freshRowsOnReread++;
+      seen.set(key, value);
+    }
+    return value;
+  } });
+
 }
 const renderer = new DiffHunksRenderer({ diffStyle: 'split', disableFileHeader: true, lineDiffType: 'none' });
 function file() {
@@ -50,9 +61,10 @@ let replaced = 0;
 try {
   frame(0);
   duplicates = 0;
+  freshRowsOnReread = 0;
   const start = performance.now();
   for (let i = 1; i <= 40; i++) frame(i, true);
-  const result = { duplicates, replaced, correct: true, elapsedMs: performance.now() - start };
+  const result = { duplicates, replaced, freshRowsOnReread, correct: true, elapsedMs: performance.now() - start };
   color = 'second';
   highlight = bind();
   frame(40);
