@@ -11,12 +11,6 @@ g="$out/grading"
 mkdir "$g"
 git -C "$g" init -q
 cp -a "$w/replay-renderer" "$g/"
-base=$(git -C "$w" rev-parse HEAD)
+git -C "$w" rev-parse HEAD > "$out/base"
 timeout 30m "$suite/run.sh" "$w" > "$out/agent.log" 2>&1
-"$suite/candidate.sh" "$w" bash -ec \
-  'git reset -q "$1" -- replay-renderer/package/dist && git add -A -- replay-renderer/package/dist && git diff --cached --binary --no-ext-diff --no-textconv "$1" -- replay-renderer/package/dist' \
-  bash "$base" > "$out/repair.patch"
-if test -s "$out/repair.patch"; then
-  "$suite/candidate.sh" "$g" git apply --whitespace=nowarn - < "$out/repair.patch"
-fi
-"$suite/grade.sh" "$g" | tee "$out/result.json"
+"$suite/score-patch.sh" "$out" "$w"

@@ -19,6 +19,20 @@ bun run --bun promptfoo eval -c "$suite/promptfooconfig.yaml" \
   --max-concurrency 1 --no-cache --no-share -o "$REPLAY_OUTPUT_ROOT/score.json"
 ```
 
+For Codex, use the same Linux prerequisites and `REPLAY_CHROMIUM`. With an
+authenticated Codex home, run the SDK through oh-my-promptfoo:
+
+```sh
+"$suite/run-codex.sh" "$REPLAY_OUTPUT_ROOT/codex"
+```
+
+Supply a new output directory per invocation. This runs the repository-pinned
+Linux Codex CLI on GPT-6.2-Sol with high reasoning effort. Its native shell
+can edit the checkout. The `profile_scroll` tool executes the editable public
+profile script inside Bubblewrap, where Chromium can use local process sockets.
+The reference, grading copy and credentials stay outside the candidate workspace.
+Both harnesses apply their patches to clean renderer copies for scoring.
+
 Each trial retains the model log, candidate workspace, patch, grader workspace and
 result JSON. The host fetches dependencies before the run and handles inference.
 Preparation stages ce-debug, ce-optimize and ce-work from Compound Engineering v3.38.1 under
