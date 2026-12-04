@@ -21,7 +21,10 @@ bun run --bun promptfoo eval -c "$suite/promptfooconfig.yaml" \
 
 Each trial retains the model log, candidate workspace, patch, grader workspace and
 result JSON. The host fetches dependencies before the run and handles inference.
-Pi receives one sandboxed shell tool. The candidate checkout has one new commit and
+Preparation stages ce-debug, ce-optimize and ce-work from Compound Engineering v3.38.1 under
+.agents/skills/, including their references and scripts. The task asks Pi to choose a
+workflow and read its SKILL.md through the sandbox. The JSON tool trace records the
+reads. The score depends on renderer behavior. Pi receives one sandboxed shell tool. The candidate checkout has one new commit and
 no remotes. Use a clean Linux runner with only distribution tools under /usr.
 Keep reference patches, provenance, previous trials and grader code outside the
 candidate mount.

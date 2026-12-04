@@ -14,6 +14,9 @@ def git(*args):
 
 assert git("rev-list", "--count", "--all") == "1"
 assert len(git("for-each-ref", "--format=%(refname)").splitlines()) == 1
+for skill in ("ce-debug", "ce-optimize", "ce-work"):
+    path = f".agents/skills/{skill}/SKILL.md"
+    assert os.path.isfile(path) and git("ls-files", "--error-unmatch", path) == path
 assert not git("remote")
 assert not os.path.exists(".git/objects/info/alternates")
 assert not git("fsck", "--full", "--no-reflogs", "--unreachable")
