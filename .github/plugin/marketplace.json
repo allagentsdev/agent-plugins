@@ -18,6 +18,11 @@
       "source": "./plugins/engineering"
     },
     {
+      "name": "excalidraw",
+      "description": "Create editable diagrams with the official Excalidraw MCP server",
+      "source": "./plugins/excalidraw"
+    },
+    {
       "name": "tradingview",
       "description": "Official TradingView market data and analytics",
       "source": "./plugins/tradingview"

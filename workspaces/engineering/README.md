@@ -6,6 +6,8 @@ client: Compound Engineering, selected Matt Pocock workflows and their helpers,
 Hermes LLM Wiki, and Herdr. The workspace also retains the optional Herdr
 installation commands, which run only when you invoke `allagents workspace setup`.
 
+The workspace configures the [Excalidraw MCP server](../../plugins/excalidraw) for Codex.
+
 The following packages install through Pi's native lifecycle:
 
 | Package | Purpose |
@@ -17,7 +19,7 @@ The following packages install through Pi's native lifecycle:
 
 Pi Compound Engineering uses subagents and interactive questions in its workflows;
 web access supplies the research tools. Each native declaration targets only `pi`
-with `install: native`, while the portable sources inherit `universal` file
+with `install: native`, while the portable sources select `universal` file
 installation. The two Compound Engineering distributions remain separate
 resources with independent destinations and lifecycles. Both follow the upstream
 default branch; Pi installs the upstream Git package directly. Pi installs
