@@ -42,9 +42,9 @@ For a small PR or a short explanation, use these as a checklist instead of addin
 - Direct, calm, and confident.
 - Use everyday keyboard punctuation in prose: straight apostrophes (`'`, as in `don't`) and spaced hyphens (` - `) for dashes. Apply this when proofreading too, including punctuation already present in the draft.
 - Evidence before reassurance.
-- Concrete nouns and exact technical terms.
+- Use the same name for the same thing throughout an explanation. If the interface calls it a draft, keep calling it a draft so readers can follow it from one step to the next.
 - Short sentences when the point is simple; compact paragraphs when reasoning is needed.
-- One idea per short paragraph when explaining a decision.
+- If a sentence takes two readings, split it where the action or actor changes. Keep the condition beside the action it governs so the shorter sentences still say who does what and when.
 - Prefer plain, concrete language around technical detail. Replace shorthand with the behavior it describes when the label is not established for the reader.
 - First person where ownership matters: "I think", "we need", "I checked".
 - Explicit about tradeoffs: say what the alternative costs and why this option is better.
