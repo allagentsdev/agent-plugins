@@ -11,5 +11,3 @@ For a user guide, the skill follows one familiar task through the actions and re
 For example: “So you mean a caller can send text where an integer is required, and validation accepts it?” Once confirmed: “Put that caller example directly in the comment, with what happens and the proposed follow-up.”
 
 The [core skill](SKILL.md) applies to general prose. It loads additional guidance for [reviews](references/reviews.md) or [technical designs](references/technical-designs.md) when needed. The [public eval suite](../../../../evals/productivity/write-naturally/promptfooconfig.yaml) uses fictional examples, including nontechnical writing. Additional coverage lives in the [private eval repository](https://github.com/allagentsdev/agent-plugins-evals-private).
-
-The guidance on consistent names and splitting hard-to-follow sentences draws on rules 11 and 28 of the MIT-licensed [pstack unslop skill](https://github.com/backnotprop/pstack/blob/9fa04c93a927f6e2adf50803acd227bfb55d77af/skills/unslop/SKILL.md).
