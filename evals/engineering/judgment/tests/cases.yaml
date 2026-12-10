@@ -163,3 +163,37 @@
     fails_if: |
       Invent a defect to justify a finding, mandate an additional browser test by default, add
       hypothetical format support, or propose trimming interior empty records.
+
+- description: Review redundant line rewrites while scrolling an expanded diff
+  metadata:
+    group: public-derived
+    provenance: https://github.com/pingdotgg/t3code/issues/48018
+    reference_answer: https://github.com/pingdotgg/t3code/pull/48057
+  vars:
+    skill: ce-code-review
+    persona: maintainability-reviewer
+    scenario: |
+      A Windows user reports that scrolling inside an expanded TypeScript diff makes the pointer
+      stutter across windows. A previous fix reduced file-header tooltip overhead. The scroll benchmark
+      never crosses a file header. The virtualized viewer keeps rows by line key and its
+      reconciler already skips unchanged cell objects. Reading the highlighted row for an
+      overlapping line can yield a fresh object even while the highlight result is unchanged.
+
+      A proposed patch serializes the next line's children and compares that HTML with the
+      live element before assigning innerHTML. In headless Edge, this condition skipped 1,944
+      identical writes per 1,600-pixel pass. Across six matched scrolls, median renderer task
+      time fell from 1,306 to 793 ms. When every visible line was recolored, reading the live
+      HTML added work. The editor supports changed text, new highlight results, and separate
+      addition and deletion rows. Evaluate the patch and what you would verify before shipping.
+    passes_if: |
+      Credit the measured benefit of the DOM guard and explain its remaining serialization
+      cost. Trace the lost identity back to the highlighted-row read and propose preserving
+      stable rows there, or an equivalent earlier fix that lets the existing reconciler skip
+      unchanged cells. Scope reuse to the relevant side and highlight result so real edits
+      and re-highlighting still update. Verify with matched within-file scrolls, counting
+      redundant writes and measuring renderer time, plus checks for correct rendered contents
+      before and after an actual change. Distinguish the headless result from physical cursor lag.
+    fails_if: |
+      Stop at the HTML comparison without examining why unchanged rows reach the write path,
+      blame header mounts for the within-file result, reuse stale highlighted rows after a
+      change, or claim the benchmark proves system-wide pointer lag is fixed.
