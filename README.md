@@ -23,6 +23,7 @@ Claude Code and Copilot CLI can use this repository's native marketplace manifes
 | Plugin | Contents |
 | --- | --- |
 | [deepwiki](plugins/deepwiki) | Public repository documentation tools and guidance |
+| [excalidraw](plugins/excalidraw) | Create editable diagrams with the official Excalidraw MCP server |
 | [engineering](plugins/engineering) | Interactive diagrams, PR review, and read-only GitHub attention checks |
 | [productivity](plugins/productivity) | Direct technical writing and behavioral evals |
 | [finance](plugins/finance) | Financial modeling guidance and an original fictional XLSX example |
