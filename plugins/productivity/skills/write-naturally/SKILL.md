@@ -1,6 +1,6 @@
 ---
 name: write-naturally
-description: Write or rewrite messages, reviews, pull-request descriptions, design notes, and technical prose in a direct, evidence-led, natural style. Use when the user asks to "write naturally", "write like a human", "write in my style", polish a comment, make prose sound natural, or explain software behavior to a non-specialist.
+description: Write or rewrite messages, reviews, pull-request descriptions, design notes, and technical prose in a direct, evidence-led, natural style. Use when the user asks to "write naturally", "write like a human", "write in my style", polish a comment, make prose sound natural, or explain software behavior to a non-specialist. Also use when drafting or revising a user guide or walkthrough, even when the request only asks to document a feature.
 metadata:
   source: https://github.com/allagentsdev/agent-plugins/tree/main/plugins/productivity/skills/write-naturally
 ---
@@ -42,9 +42,9 @@ For a small PR or a short explanation, use these as a checklist instead of addin
 - Direct, calm, and confident.
 - Use everyday keyboard punctuation in prose: straight apostrophes (`'`, as in `don't`) and spaced hyphens (` - `) for dashes. Apply this when proofreading too, including punctuation already present in the draft.
 - Evidence before reassurance.
-- Concrete nouns and exact technical terms.
+- Use the same name for the same thing throughout an explanation. If the interface calls it a draft, keep calling it a draft so readers can follow it from one step to the next.
 - Short sentences when the point is simple; compact paragraphs when reasoning is needed.
-- One idea per short paragraph when explaining a decision.
+- If a sentence takes two readings, split it where the action or actor changes. Keep the condition beside the action it governs so the shorter sentences still say who does what and when.
 - Prefer plain, concrete language around technical detail. Replace shorthand with the behavior it describes when the label is not established for the reader.
 - First person where ownership matters: "I think", "we need", "I checked".
 - Explicit about tradeoffs: say what the alternative costs and why this option is better.
@@ -85,7 +85,9 @@ Ordinary messages and other prose use the shared guidance here.
 
 Write for the person receiving the text. After a discussion, use the latest agreed position and the evidence that still supports it. Include only history the recipient needs to understand or act; keep explanations of the drafting process in the conversation with the requester.
 
-For explanations of software behavior and user-facing bugs, start with a concrete situation the reader recognizes: what they do and what happens. Carry the same example through the cause and the proposed or verified change. Introduce internal names where they explain that behavior. Keep this sequence short, and adapt it when the reader already knows the example or explicitly needs implementation detail.
+For explanations of software behavior and user-facing bugs, start with a concrete situation the reader recognizes: what they do and what happens. Carry the same example through the cause and the proposed or verified change. Introduce internal names where they explain that behavior. For a walkthrough, give each action and its result room to breathe. If the same task can take two paths, make clear what the reader supplies and what happens on each path. Use numbered steps or short paragraphs when they make the sequence easier to follow. A longer explanation can be easier to read than a compressed conclusion.
+
+Before handing over a guide, read the example as someone who missed the discussion. Could they tell what to do and what they would see? Where a phrase such as "already does that" makes them reconstruct several actions, name the actions that matter. Where a term makes them ask what the software actually does, describe that behavior in the example.
 
 For example: "You select Claude and install a plugin. The installer opens a description file for another tool first and rejects the plugin before reading its valid Claude file. The fix skips that unsupported description and continues to the Claude file."
 

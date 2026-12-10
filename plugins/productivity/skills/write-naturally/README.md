@@ -1,5 +1,7 @@
 # Write naturally
 
+For a user guide, the skill follows one familiar task through the actions and results. It checks whether a reader can follow the example without the author explaining it in chat.
+
 ## Practical gotchas
 
 - **Long conversations:** an agent can read the skill early and later drift from it. Before the final version, check which guidance it is applying. If the answer is vague or the prose has drifted, ask it to reread the skill and the relevant reference. A claim that it remembers the skill is weaker evidence than a fresh read.
