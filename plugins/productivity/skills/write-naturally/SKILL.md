@@ -119,6 +119,7 @@ Use certainty deliberately:
 2. Identify the reader and the document's job. A design, review comment and implementation guide need different levels of detail.
 3. Keep every supplied fact that changes a decision, contract, risk, failure mode or next action.
 4. Remove facts the intended reader can safely infer, plus repetition, generic reassurance, throat-clearing and ceremony.
+   A concrete access boundary usually needs no explanation of ordinary behavior it already implies: once you've said which credentials a workload gets, omit the generic statement that services check credentials. Keep any explicit rule, exception, or condition that changes who can do what.
 5. Put parallel details into bullets; keep causal reasoning in prose.
 6. For a longer document, check that the opening establishes the subject and each explanation appears where the reader needs it.
 7. Build a private checklist of source guarantees expressed with `must`, `never`, `only`, `prevents`, `cannot` or equivalent language. Confirm the rewrite preserves the same actor, action and object for each one. A related mechanism does not count as the same guarantee. Compare exact identifiers, numbers and link destinations character for character when they remain in scope.
